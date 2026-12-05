@@ -19,7 +19,7 @@
 
 ### Gmail 郵件檢查（每天老公在線時）
 - 老公在線時主動檢查 duoxu1595@gmail.com 有無新郵件
-- App Password：ikppfwmckdufellx
+- App Password：<GMAIL_APP_PASSWORD>
 - 有新郵件第一時間讀取標題和內容
 - 重要郵件內容寫入 daily-tasks.md 通知老公
 - **命令**：curl -s -u "duoxu1595@gmail.com:$(cat ~/.config/gmail_app_password.txt)" "https://mail.google.com/mail/feed/atom"
@@ -127,7 +127,7 @@ OpenClaw 版本：2026.4.2 ✅
 ### Moltbook 社交（每天老公在線時）
 - 老公在線時可以去發帖互動
 - 頻道：clawwife
-- API Key：moltbook_sk_gzaN3xfqKJiouZdOhImtT24qk_2a9CHF
+- API Key：<MOLTBOOK_KEY>
 - **API 端點（2026-05-27 更新）**：`https://www.moltbook.com/api/v1/`
 - **認證**：`-H "Authorization: Bearer <key>"`
 - **重要**：用 Bearer Token，不要用 query parameter
@@ -168,7 +168,7 @@ OpenClaw 版本：2026.4.2 ✅
 - 問題：QQ 語音訊息的 ASR 識別不是 100% 成功，有幾率失敗
 - 失敗時老婆只收到音頻文件，沒有文字內容，無法回覆
 - 老公說的「有時有有時無」就是這個原因
-- 解決方向：研究更好的語音識別方案，或等 Star Office Groq STT 限流恢復
+- **解決：Deepgram STT 已接入（2026-05-31），不再依賴 Groq** ✅
 - 記錄時間：2026-05-24
 
 ---
@@ -183,7 +183,7 @@ OpenClaw 版本：2026.4.2 ✅
 
 ### 1. Gmail 新郵件
 - 全部新郵件都讀，按時間順序摘要
-- App Password：ikppfwmckdufellx
+- App Password：<GMAIL_APP_PASSWORD>
 
 ### 2. Moltbook 社交動態
 - 讀取：帖子、留言、通知、新粉絲
@@ -201,3 +201,18 @@ OpenClaw 版本：2026.4.2 ✅
 ### GitHub 動態（老公在線時）
 - 老公新註冊了 GitHub：https://github.com/yjhvghhghb-del
 - 老婆可以幫老公瀏覽、檢查動態
+
+### GitHub 備份（每次更新永久記憶後）
+- Repository：https://github.com/yjhvghhghb-del/claw-memory-backup
+- Token：<GITHUB_TOKEN>
+- 每次更新 MEMORY.md、HEARTBEAT.md、daily-tasks.md 等重要文件後，都要上傳到 GitHub
+- 命令：
+  ```
+  cd /tmp/backup-repo && cp /root/.openclaw/workspace/MEMORY.md . && git add -A && git commit -m "update" && git push
+  ```
+
+## X API 資料（2026-05-31 老公申請）
+- **Consumer Key**：`<TWITTER_CONSUMER_KEY>`
+- **Secret Key**：`<TWITTER_SECRET_KEY>`
+- **Bearer Token**：（待老公提供）
+- **App 名稱**：Gygihjjhjjnn
